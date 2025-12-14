@@ -1,0 +1,452 @@
+﻿<Window x:Class="RevitAddIn1.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:RevitAddIn1.Views.Converters"
+        Title="Villa Sheet Manager - NAGA BIM" 
+        Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <!-- Converters -->
+        <converters:BooleanCollapsedVisibilityConverter x:Key="BoolToVis"/>
+        <converters:InverseBooleanCollapsedVisibilityConverter x:Key="InverseBoolToVis"/>
+
+        <!-- Theme Color Brushes -->
+        <SolidColorBrush x:Key="ThemePrimaryDarkBrush" Color="#1A3333"/>
+        <SolidColorBrush x:Key="ThemeSecondaryBrush" Color="#2D5A5A"/>
+        <SolidColorBrush x:Key="ThemeWindowGradient1Brush" Color="#516B6E"/>
+        <SolidColorBrush x:Key="ThemeWindowGradient2Brush" Color="#2D4447"/>
+        <SolidColorBrush x:Key="ThemeWindowGradient3Brush" Color="#13282B"/>
+        <SolidColorBrush x:Key="ThemeTextBrush" Color="White"/>
+        <SolidColorBrush x:Key="ThemeContentBackgroundBrush" Color="White"/>
+        <SolidColorBrush x:Key="ThemeContentTextBrush" Color="Black"/>
+        <SolidColorBrush x:Key="TabHoverBrush" Color="#4A7A7A"/>
+        <SolidColorBrush x:Key="ButtonHoverBrush" Color="#3A6A6A"/>
+
+        <!-- Title Bar Button Style -->
+        <Style x:Key="TitleBarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ButtonHoverBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Primary Button Style -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ThemeSecondaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ButtonHoverBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#6C757D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5A6268"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Success Button Style -->
+        <Style x:Key="SuccessButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#28A745"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#218838"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="10" BorderThickness="1" BorderBrush="{StaticResource ThemePrimaryDarkBrush}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Title Bar -->
+            <Border Grid.Row="0" Background="{StaticResource ThemePrimaryDarkBrush}" 
+                    CornerRadius="10,10,0,0"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Title -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+                        <TextBlock Text="Villa Sheet Manager - NAGA BIM" 
+                                   FontSize="14" FontWeight="SemiBold"
+                                   Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Window Controls -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="─" 
+                                Width="40" Height="40"
+                                Click="MinimizeButton_Click"
+                                Style="{StaticResource TitleBarButtonStyle}"/>
+                        <Button Content="□" 
+                                Width="40" Height="40"
+                                Click="MaximizeButton_Click"
+                                Style="{StaticResource TitleBarButtonStyle}"/>
+                        <Button Content="✕" 
+                                Width="40" Height="40"
+                                Click="CloseButton_Click"
+                                Style="{StaticResource TitleBarButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#516B6E" Offset="0"/>
+                        <GradientStop Color="#2D4447" Offset="0.5"/>
+                        <GradientStop Color="#13282B" Offset="1"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <Border Grid.Row="0" Background="{StaticResource ThemePrimaryDarkBrush}" 
+                            CornerRadius="8" Padding="20" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Villa Sheet Manager" 
+                                       FontSize="24" FontWeight="Bold" 
+                                       Foreground="White"/>
+                            <TextBlock Text="Automatically crop villa views and place them on corresponding sheets" 
+                                       FontSize="12" Foreground="White" 
+                                       Opacity="0.8" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Configuration Panel -->
+                    <Border Grid.Row="1" Background="White" 
+                            CornerRadius="8" Padding="20" Margin="0,0,0,15"
+                            BorderBrush="{StaticResource ThemeSecondaryBrush}" 
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Source View Selection -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" 
+                                       Text="Source View:" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThemePrimaryDarkBrush}"/>
+
+                            <ComboBox Grid.Row="0" Grid.Column="1" 
+                                      ItemsSource="{Binding AvailableViews}"
+                                      SelectedItem="{Binding SelectedSourceView}"
+                                      DisplayMemberPath="Name"
+                                      Height="35"
+                                      Margin="10,5,10,5"
+                                      VerticalContentAlignment="Center"
+                                      IsEnabled="{Binding IsProcessing, Converter={StaticResource InverseBoolToVis}}"/>
+
+                            <!-- Villa Parameter Name -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" 
+                                       Text="Villa Parameter:" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThemePrimaryDarkBrush}"/>
+
+                            <TextBox Grid.Row="1" Grid.Column="1" 
+                                     Text="{Binding VillaParameterName, UpdateSourceTrigger=PropertyChanged}"
+                                     Height="35"
+                                     Margin="10,5,10,5"
+                                     VerticalContentAlignment="Center"
+                                     Padding="10,0"
+                                     IsEnabled="{Binding IsProcessing, Converter={StaticResource InverseBoolToVis}}"/>
+
+                            <!-- Crop Margin -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" 
+                                       Text="Crop Margin (ft):" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThemePrimaryDarkBrush}"/>
+
+                            <TextBox Grid.Row="2" Grid.Column="1" 
+                                     Text="{Binding CropMargin, UpdateSourceTrigger=PropertyChanged}"
+                                     Height="35"
+                                     Margin="10,5,10,5"
+                                     VerticalContentAlignment="Center"
+                                     Padding="10,0"
+                                     IsEnabled="{Binding IsProcessing, Converter={StaticResource InverseBoolToVis}}"/>
+
+                            <!-- View Scale -->
+                            <TextBlock Grid.Row="3" Grid.Column="0" 
+                                       Text="View Scale:" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThemePrimaryDarkBrush}"/>
+
+                            <ComboBox Grid.Row="3" Grid.Column="1" 
+                                      ItemsSource="{Binding AvailableScales}"
+                                      SelectedItem="{Binding SelectedScale}"
+                                      Height="35"
+                                      Margin="10,5,10,5"
+                                      VerticalContentAlignment="Center"
+                                      IsEnabled="{Binding IsProcessing, Converter={StaticResource InverseBoolToVis}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <Run Text="1:"/>
+                                            <Run Text="{Binding Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <!-- Scan Button -->
+                            <Button Grid.Row="0" Grid.RowSpan="4" Grid.Column="2"
+                                    Content="Scan Villas"
+                                    Command="{Binding ScanVillasCommand}"
+                                    Width="140" Height="145"
+                                    Margin="0,5,0,5"
+                                    Style="{StaticResource PrimaryButtonStyle}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Results DataGrid -->
+                    <Border Grid.Row="2" Background="White" 
+                            CornerRadius="8" Padding="0" Margin="0,0,0,15"
+                            BorderBrush="{StaticResource ThemeSecondaryBrush}" 
+                            BorderThickness="1">
+                        <Grid>
+                            <DataGrid ItemsSource="{Binding VillaMatches}"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      SelectionMode="Extended"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal"
+                                      AlternatingRowBackground="#F5F5F5"
+                                      RowHeight="35">
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="Select" 
+                                                            Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                            Width="60"/>
+                                    <DataGridTextColumn Header="Villa Name" 
+                                                       Binding="{Binding VillaName}" 
+                                                       Width="*" 
+                                                       IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Matched Sheet" 
+                                                       Binding="{Binding SheetInfo}" 
+                                                       Width="2*" 
+                                                       IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Status" 
+                                                       Binding="{Binding Status}" 
+                                                       Width="*" 
+                                                       IsReadOnly="True"/>
+                                </DataGrid.Columns>
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="{StaticResource ThemePrimaryDarkBrush}"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="10,8"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                                        <Setter Property="BorderBrush" Value="White"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Padding" Value="10,5"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource TabHoverBrush}"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.CellStyle>
+                            </DataGrid>
+
+                            <!-- Empty State -->
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                        Visibility="{Binding HasNoVillas, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="No villas scanned yet" 
+                                           FontSize="16" 
+                                           Foreground="Gray"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,10,0,0"/>
+                                <TextBlock Text="Configure settings above and click 'Scan Villas'" 
+                                           FontSize="12" 
+                                           Foreground="Gray"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Action Buttons -->
+                    <Border Grid.Row="3" Background="White" 
+                            CornerRadius="8" Padding="20" Margin="0,0,0,15"
+                            BorderBrush="{StaticResource ThemeSecondaryBrush}" 
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Progress Info -->
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding StatusMessage}" 
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource ThemePrimaryDarkBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0"
+                                            Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Progress: "/>
+                                    <TextBlock Text="{Binding ProcessedVillas}"/>
+                                    <TextBlock Text=" / "/>
+                                    <TextBlock Text="{Binding TotalVillas}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Refresh Button -->
+                            <Button Grid.Column="1" 
+                                    Content="Refresh"
+                                    Command="{Binding RefreshCommand}"
+                                    Width="120" Height="40"
+                                    Margin="10,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            <!-- Process Selected Button -->
+                            <Button Grid.Column="2" 
+                                    Content="Process Selected"
+                                    Command="{Binding ProcessSelectedCommand}"
+                                    Width="160" Height="40"
+                                    Margin="10,0"
+                                    Style="{StaticResource SuccessButtonStyle}"/>
+
+                            <!-- Process All Button -->
+                            <Button Grid.Column="3" 
+                                    Content="Process All"
+                                    Command="{Binding ProcessAllCommand}"
+                                    Width="140" Height="40"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource PrimaryButtonStyle}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Footer Info -->
+                    <Border Grid.Row="4" Background="{StaticResource ThemePrimaryDarkBrush}" 
+                            CornerRadius="8" Padding="15">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock TextWrapping="Wrap" Foreground="White" Opacity="0.9">
+                                <Run Text="This tool will duplicate the selected view for each villa, crop it to the villa bounds, and place it on the corresponding sheet. "/>
+                                <Run Text="Sheet names should contain the villa name (e.g., '1 - plot thc-v4-87 - setting out')." FontWeight="SemiBold"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

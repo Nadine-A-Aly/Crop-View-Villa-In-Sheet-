@@ -1,0 +1,15 @@
+﻿<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>NAGA BIM</Name>
+        <Assembly>RevitAddIn1\RevitAddIn1.dll</Assembly>
+        <AddInId>29E505D6-DA5E-4D4B-8456-4B2480E6B775</AddInId>
+        <FullClassName>RevitAddIn1.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+        <VendorEmail></VendorEmail>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>RevitAddIn1</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

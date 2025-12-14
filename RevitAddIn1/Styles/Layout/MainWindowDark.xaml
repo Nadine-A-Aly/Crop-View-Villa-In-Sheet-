@@ -1,0 +1,330 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =========================== DYNAMIC THEME COLORS =========================== -->
+    <!-- These are the colors that will be dynamically updated by the ViewModel -->
+    <Color x:Key="ThemePrimaryDarkColor">#FF1A3333</Color>
+    <Color x:Key="ThemeSecondaryColor">#FF2D5A5A</Color>
+    <Color x:Key="ThemeWindowGradient1">#516B6E</Color>
+    <Color x:Key="ThemeWindowGradient2">#2D4447</Color>
+    <Color x:Key="ThemeWindowGradient3">#13282B</Color>
+    <Color x:Key="ThemeTextColor">White</Color>
+    <Color x:Key="ThemeContentBackground">White</Color>
+    <Color x:Key="ThemeContentText">Black</Color>
+    <Color x:Key="TabHoverColor">#FF4A7A7A</Color>
+    <!-- Now dynamic, will be updated by theme -->
+    <Color x:Key="ButtonHoverColor">#FF3A6A6A</Color>
+    <!-- Dynamic button hover color -->
+
+    <!-- =========================== STATIC COLORS =========================== -->
+    <Color x:Key="StaticWhite">White</Color>
+    <Color x:Key="StaticBlack">Black</Color>
+    <Color x:Key="StaticTransparent">Transparent</Color>
+
+    <!-- =========================== BRUSHES =========================== -->
+    <!-- These brushes will automatically update when the colors change -->
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{DynamicResource ThemePrimaryDarkColor}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{DynamicResource ThemeSecondaryColor}"/>
+    <SolidColorBrush x:Key="ThemeTextBrush" Color="{DynamicResource ThemeTextColor}"/>
+    <SolidColorBrush x:Key="ContentBackgroundBrush" Color="{DynamicResource ThemeContentBackground}"/>
+    <SolidColorBrush x:Key="ContentTextBrush" Color="{DynamicResource ThemeContentText}"/>
+    <SolidColorBrush x:Key="TabHoverBrush" Color="{DynamicResource TabHoverColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverBrush" Color="{DynamicResource ButtonHoverColor}"/>
+
+    <!-- Static brushes -->
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource StaticWhite}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource StaticBlack}"/>
+    <SolidColorBrush x:Key="TransparentBrush" Color="{StaticResource StaticTransparent}"/>
+
+    <!-- =========================== MAIN WINDOW GRADIENT STYLE =========================== -->
+    <Style x:Key="GradientMainWindowStyle" TargetType="{x:Type Window}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="{DynamicResource ThemeWindowGradient1}" Offset="0"/>
+                    <GradientStop Color="{DynamicResource ThemeWindowGradient2}" Offset="0.3"/>
+                    <GradientStop Color="{DynamicResource ThemeWindowGradient3}" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =========================== WINDOW CONTROL BUTTON STYLES =========================== -->
+    <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Background" Value="{StaticResource TransparentBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter x:Name="contentPresenter" 
+                                        HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#40FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#60FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Theme Toggle Button Style -->
+    <Style x:Key="ThemeToggleButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Background" Value="{StaticResource TransparentBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Content" Value="🌙"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter x:Name="contentPresenter" 
+                                        HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#40FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#60FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Content" Value="☀"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- =========================== TEXT STYLES =========================== -->
+    <Style x:Key="CompanyNameLargeStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="36"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+    </Style>
+
+    <Style x:Key="CompanyNameRegularStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="36"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+    </Style>
+
+    <Style x:Key="AddinTitleLargeStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+    </Style>
+
+    <Style x:Key="AddinTitleRegularStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+    </Style>
+
+    <!-- =========================== TAB STYLES =========================== -->
+    <Style x:Key="TabContainerBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource ContentBackgroundBrush}"/>
+        <Setter Property="Margin" Value="20,0,20,0"/>
+        <Setter Property="CornerRadius" Value="10,10,0,0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="2,2,2,0"/>
+        <Setter Property="Height" Value="50"/>
+    </Style>
+
+    <!-- Regular Tab Button Style with Explicit Template -->
+    <Style x:Key="RegularTabButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+        <Setter Property="Padding" Value="0,0,0,10"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ButtonBorder" 
+                            Background="{DynamicResource SecondaryBrush}" 
+                            BorderBrush="Transparent" 
+                            BorderThickness="0"
+                            CornerRadius="0">
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"
+                                        Margin="0,0,0,10"
+                                        TextElement.Foreground="{DynamicResource ThemeTextBrush}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource TabHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource TabHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="#FFCCCCCC"/>
+                            <Setter Property="Foreground" Value="#FF666666"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =========================== CUSTOM TAB TEMPLATES WITH HOVER =========================== -->
+    <ControlTemplate x:Key="FirstTabButtonTemplate" TargetType="Button">
+        <Grid>
+            <Path Name="TabPath" 
+                  Fill="{DynamicResource SecondaryBrush}" 
+                  Stroke="{DynamicResource SecondaryBrush}" 
+                  StrokeThickness="2"
+                  Data="M 0,15 Q 0,0 15,0 L 140,0 L 140,40 L 30,40 Q 10,40 0,60 Z" 
+                  Margin="0,0,0,2" 
+                  Stretch="Fill"/>
+            <ContentPresenter HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              VerticalAlignment="Center"
+                              TextElement.Foreground="{DynamicResource ThemeTextBrush}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="TabPath" Property="Fill" Value="{DynamicResource TabHoverBrush}"/>
+                <Setter TargetName="TabPath" Property="Stroke" Value="{DynamicResource TabHoverBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="LastTabButtonTemplate" TargetType="Button">
+        <Grid>
+            <Path Name="TabPath" 
+                  Fill="{DynamicResource SecondaryBrush}" 
+                  Stroke="{DynamicResource SecondaryBrush}" 
+                  StrokeThickness="2"
+                  Data="M 0,0 L 125,0 Q 140,0 140,15 L 140,60 Q 130,40 110,40 L 0,40 Z"  
+                  Margin="0,0,0,2" 
+                  Stretch="Fill"/>
+            <ContentPresenter HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              VerticalAlignment="Center"
+                              TextElement.Foreground="{DynamicResource ThemeTextBrush}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="TabPath" Property="Fill" Value="{DynamicResource TabHoverBrush}"/>
+                <Setter TargetName="TabPath" Property="Stroke" Value="{DynamicResource TabHoverBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="FirstTabButtonStyle" TargetType="Button">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="Template" Value="{StaticResource FirstTabButtonTemplate}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <Style x:Key="LastTabButtonStyle" TargetType="Button">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="Template" Value="{StaticResource LastTabButtonTemplate}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <!-- =========================== CONTENT AND FOOTER STYLES =========================== -->
+    <Style x:Key="MainContentBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource ContentBackgroundBrush}"/>
+        <Setter Property="Margin" Value="20,0,20,20"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="2,0,2,2"/>
+        <Setter Property="CornerRadius" Value="0,0,15,15"/>
+    </Style>
+
+    <!-- Updated Footer Border Style - Transparent background to show gradient -->
+    <Style x:Key="FooterBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="0,0,13,13"/>
+        <Setter Property="Height" Value="80"/>
+        <Setter Property="Margin" Value="20,0,20,20"/>
+    </Style>
+
+    <!-- Updated Footer Copyright Style - WHITE TEXT -->
+    <Style x:Key="FooterCopyrightStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Updated Footer Button Style -->
+    <Style x:Key="FooterButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="80"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ButtonBorder" 
+                            Background="{DynamicResource SecondaryBrush}" 
+                            BorderBrush="{DynamicResource PrimaryDarkBrush}" 
+                            BorderThickness="1"
+                            CornerRadius="0">
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"
+                                        TextElement.Foreground="{DynamicResource ThemeTextBrush}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MainContentTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource ContentTextBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,0,20"/>
+    </Style>
+
+</ResourceDictionary>
